@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lost &amp; Found – CampusConnect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="campus.css"/>
+
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo"><img src="images/logo.png" alt="CampusConnect Logo"/></div>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle"/>
+  <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </label>
+  <ul class="nav-links">
+    <li class="nav-item"><a href="index.html">Home</a></li>
+    <li class="nav-item"><a href="lost-found.html">Lost &amp; Found</a></li>
+    <li class="nav-item"><a href="buy-sell.html">Campus Store</a></li>
+    <li class="nav-item"><a href="login.html" class="btn-signin">Sign In</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>📋 Lost &amp; Found Portal</h1>
+  <p>Report a lost item or submit something you've found on campus.</p>
+</div>
+
+<div class="feature-banner">
+  <div class="banner-img"><img src="images/lost.png" alt="Lost items illustration"/></div>
+  <div class="banner-body">
+    <div class="icon">🔍</div>
+    <h2>Lost Something?</h2>
+    <p>Misplaced your bag, ID card, or any belonging on campus? Report it here and let your fellow students help you track it down.</p>
+    <button class="btn-primary" onclick="toggleForm('lost-form')">Report Lost Item</button>
+  </div>
+</div>
+
+<div class="form-section" id="lost-form">
+  <h3>🔍 Report Lost Item</h3>
+
+  <label for="lost-name">Item Name</label>
+  <input type="text" id="lost-name" placeholder="e.g. Blue Water Bottle"/>
+
+  <label for="lost-desc">Description</label>
+  <textarea id="lost-desc" placeholder="Describe the item (colour, brand, size…)"></textarea>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="lost-category">Category</label>
+      <select id="lost-category">
+        <option value="">-- Select --</option>
+        <option>Electronics</option>
+        <option>Accessories</option>
+        <option>Books</option>
+        <option>Stationery</option>
+        <option>Bags</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="lost-datetime">Date &amp; Time Lost</label>
+      <input type="datetime-local" id="lost-datetime"/>
+    </div>
+  </div>
+
+  <label for="lost-location">Location Lost</label>
+  <input type="text" id="lost-location" placeholder="e.g. Library, 2nd floor"/>
+
+  <label for="lost-contact">Your Name &amp; Contact</label>
+  <input type="text" id="lost-contact" placeholder="e.g. Your Name – 9876543210"/>
+
+  <label for="lost-photo">Upload Photo (optional)</label>
+  <input type="file" id="lost-photo" accept="image/*" style="padding:6px;"/>
+
+  <button class="btn-submit" style="margin-top:6px;" onclick="submitLost()">Submit Lost Report</button>
+</div>
+
+<div class="feature-banner">
+  <div class="banner-img"><img src="images/found.png" alt="Found items illustration"/></div>
+  <div class="banner-body">
+    <div class="icon">📦</div>
+    <h2>Found Something?</h2>
+    <p>Found an item on campus? Submit the details here and help return it to its rightful owner quickly.</p>
+    <button class="btn-found-cta" onclick="toggleForm('found-form')">Report Found Item</button>
+  </div>
+</div>
+
+<div class="form-section" id="found-form">
+  <h3>📦 Report Found Item</h3>
+
+  <label for="found-name">Item Name</label>
+  <input type="text" id="found-name" placeholder="e.g. Student ID Card"/>
+
+  <label for="found-desc">Description</label>
+  <textarea id="found-desc" placeholder="Describe the item (colour, brand, size…)"></textarea>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="found-category">Category</label>
+      <select id="found-category">
+        <option value="">-- Select --</option>
+        <option>Electronics</option>
+        <option>Accessories</option>
+        <option>Books</option>
+        <option>Stationery</option>
+        <option>Bags</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="found-datetime">Date &amp; Time Found</label>
+      <input type="datetime-local" id="found-datetime"/>
+    </div>
+  </div>
+
+  <label for="found-location">Location Found</label>
+  <input type="text" id="found-location" placeholder="e.g. Cafeteria, Table 5"/>
+
+  <label for="found-contact">Your Name &amp; Contact</label>
+  <input type="text" id="found-contact" placeholder="e.g. Sara – 9876500001"/>
+
+  <label for="found-photo">Upload Photo (optional)</label>
+  <input type="file" id="found-photo" accept="image/*" style="padding:6px;"/>
+
+  <button class="btn-submit-found" style="margin-top:6px;" onclick="submitFound()">Submit Found Report</button>
+</div>
+
+<div class="dashboard-section">
+  <div class="section-head">
+    <h2>All Reports</h2>
+    <p>Search and filter lost &amp; found items reported by students.</p>
+  </div>
+
+  <div class="filter-row">
+    <input type="text" id="lf-search" placeholder="Search by item name…" oninput="renderLFGrid()"/>
+    <select id="lf-status" onchange="renderLFGrid()">
+      <option value="">All (Lost + Found)</option>
+      <option value="lost">Lost Only</option>
+      <option value="found">Found Only</option>
+    </select>
+    <select id="lf-category" onchange="renderLFGrid()">
+      <option value="">All Categories</option>
+      <option>Electronics</option>
+      <option>Accessories</option>
+      <option>Books</option>
+      <option>Stationery</option>
+      <option>Bags</option>
+      <option>Other</option>
+    </select>
+    <select id="lf-location" onchange="renderLFGrid()">
+      <option value="">All Locations</option>
+      <option>Library</option>
+      <option>Canteen</option>
+      <option>Cafeteria</option>
+      <option>Lecture Hall 4</option>
+      <option>Sports Ground</option>
+      <option>Bus Stop</option>
+      <option>Computer Lab</option>
+      <option>Parking Lot</option>
+    </select>
+  </div>
+
+  <div class="lf-grid">
+    <div>
+      <h3 class="lf-col-title lost-col-title">🔴 Lost Items <span id="lost-count" style="font-size:0.82rem;font-weight:normal;color:#7a8a9a;"></span></h3>
+      <div id="lf-lost-grid"></div>
+    </div>
+    <div>
+      <h3 class="lf-col-title found-col-title">🟢 Found Items <span id="found-count" style="font-size:0.82rem;font-weight:normal;color:#7a8a9a;"></span></h3>
+      <div id="lf-found-grid"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div><h4>CampX</h4><p>Your trusted campus marketplace.</p></div>
+    <div><h4>Quick Links</h4><p><a href="lost-found.html">Lost &amp; Found</a></p><p><a href="buy-sell.html">Campus Store</a></p><p><a href="about.html">About Us</a></p><p><a href="faq.html">FAQ</a></p></div>
+    <div><h4>Contact</h4><p>mern@project.in</p></div>
+  </div>
+  <p class="copyright">© 2026 CampusConnect | Built for Students</p>
+</footer>
+
+
+<div class="modal-overlay" id="lf-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeLFModal()">&#10005;</button>
+    <span class="modal-tag" id="lf-modal-tag"></span>
+    <div class="modal-title" id="lf-modal-name"></div>
+    <div class="modal-row"><strong>Description</strong><span id="lf-modal-desc"></span></div>
+    <div class="modal-row"><strong>Category</strong><span id="lf-modal-cat"></span></div>
+    <div class="modal-row"><strong>Location</strong><span id="lf-modal-loc"></span></div>
+    <div class="modal-row"><strong>When</strong><span id="lf-modal-time"></span></div>
+    <div class="modal-row"><strong>Contact</strong><span id="lf-modal-contact"></span></div>
+  </div>
+</div>
+
+<script>
+var LF_ICONS = { 'Set of Keys': '🔑', 'Brown Wallet': '👜', 'Blue iPhone Case': '📱', 'Black Backpack': '🎒', 'Notebook': '📓', 'Sunglasses': '🕶️', 'Power Bank': '🔋', 'Student ID Card': '🪪' };
+function lfIcon(name) { return LF_ICONS[name] || '📦'; }
+
+function loadLostItems() {
+  var data = localStorage.getItem('lostItems');
+  if (data) { return JSON.parse(data); }
+  return [];
+}
+
+function saveLostItems(arr) {
+  localStorage.setItem('lostItems', JSON.stringify(arr));
+}
+
+function loadFoundItems() {
+  var data = localStorage.getItem('foundItems');
+  if (data) { return JSON.parse(data); }
+  return [];
+}
+
+function saveFoundItems(arr) {
+  localStorage.setItem('foundItems', JSON.stringify(arr));
+}
+
+function toggleForm(id) {
+  var lost = document.getElementById('lost-form');
+  var found = document.getElementById('found-form');
+  var target = document.getElementById(id);
+  var isOpen = target.style.display === 'block';
+  lost.style.display = 'none';
+  found.style.display = 'none';
+  if (!isOpen) { target.style.display = 'block'; target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+
+function submitLost() {
+  var name = document.getElementById('lost-name').value.trim();
+  var desc = document.getElementById('lost-desc').value.trim();
+  var category = document.getElementById('lost-category').value;
+  var location = document.getElementById('lost-location').value.trim();
+  var contact = document.getElementById('lost-contact').value.trim();
+  var dt = document.getElementById('lost-datetime').value;
+
+  if (!name || !location || !contact || !category) {
+    alert('Please fill in Item Name, Category, Location, and Contact.');
+    return;
+  }
+
+  var timeLabel = dt ? new Date(dt).toLocaleString() : 'Just now';
+  var allLost = loadLostItems();
+  allLost.unshift({ name: name, desc: desc, category: category, location: location, contact: contact, time: timeLabel });
+  saveLostItems(allLost);
+
+  document.getElementById('lost-name').value = '';
+  document.getElementById('lost-desc').value = '';
+  document.getElementById('lost-location').value = '';
+  document.getElementById('lost-contact').value = '';
+  document.getElementById('lost-datetime').value = '';
+  document.getElementById('lost-category').value = '';
+  document.getElementById('lost-form').style.display = 'none';
+  renderLFGrid();
+  document.getElementById('lf-lost-grid').scrollIntoView({ behavior: 'smooth' });
+}
+
+function submitFound() {
+  var name = document.getElementById('found-name').value.trim();
+  var desc = document.getElementById('found-desc').value.trim();
+  var category = document.getElementById('found-category').value;
+  var location = document.getElementById('found-location').value.trim();
+  var contact = document.getElementById('found-contact').value.trim();
+  var dt = document.getElementById('found-datetime').value;
+
+  if (!name || !location || !contact || !category) {
+    alert('Please fill in Item Name, Category, Location, and Contact.');
+    return;
+  }
+
+  var timeLabel = dt ? new Date(dt).toLocaleString() : 'Just now';
+  var allFound = loadFoundItems();
+  allFound.unshift({ name: name, desc: desc, category: category, location: location, contact: contact, time: timeLabel });
+  saveFoundItems(allFound);
+
+  document.getElementById('found-name').value = '';
+  document.getElementById('found-desc').value = '';
+  document.getElementById('found-location').value = '';
+  document.getElementById('found-contact').value = '';
+  document.getElementById('found-datetime').value = '';
+  document.getElementById('found-category').value = '';
+  document.getElementById('found-form').style.display = 'none';
+  renderLFGrid();
+  document.getElementById('lf-found-grid').scrollIntoView({ behavior: 'smooth' });
+}
+
+function deleteLost(index) {
+  var allLost = loadLostItems();
+  allLost.splice(index, 1);
+  saveLostItems(allLost);
+  renderLFGrid();
+}
+
+function deleteFound(index) {
+  var allFound = loadFoundItems();
+  allFound.splice(index, 1);
+  saveFoundItems(allFound);
+  renderLFGrid();
+}
+
+function renderLFGrid() {
+  var q = document.getElementById('lf-search').value.toLowerCase();
+  var status = document.getElementById('lf-status').value;
+  var cat = document.getElementById('lf-category').value;
+  var loc = document.getElementById('lf-location').value;
+
+  var allLost = loadLostItems();
+  var allFound = loadFoundItems();
+
+  var lostFiltered = [];
+  if (status !== 'found') {
+    for (var i = 0; i < allLost.length; i++) {
+      var it = allLost[i];
+      var mQ = !q || it.name.toLowerCase().indexOf(q) > -1;
+      var mCat = !cat || it.category === cat;
+      var mLoc = !loc || it.location === loc;
+      if (mQ && mCat && mLoc) { lostFiltered.push({ item: it, index: i }); }
+    }
+  }
+
+  var foundFiltered = [];
+  if (status !== 'lost') {
+    for (var j = 0; j < allFound.length; j++) {
+      var fit = allFound[j];
+      var fmQ = !q || fit.name.toLowerCase().indexOf(q) > -1;
+      var fmCat = !cat || fit.category === cat;
+      var fmLoc = !loc || fit.location === loc;
+      if (fmQ && fmCat && fmLoc) { foundFiltered.push({ item: fit, index: j }); }
+    }
+  }
+
+  document.getElementById('lost-count').textContent = '(' + lostFiltered.length + ')';
+  document.getElementById('found-count').textContent = '(' + foundFiltered.length + ')';
+
+  var lostEl = document.getElementById('lf-lost-grid');
+  if (lostFiltered.length === 0) {
+    lostEl.innerHTML = '<p class="empty-msg">No lost items match your filters.</p>';
+  } else {
+    var lostHtml = '';
+    for (var li = 0; li < lostFiltered.length; li++) {
+      var lEntry = lostFiltered[li];
+      lostHtml += '<div class="lf-card" onclick="openLFModal(\'lost\',' + lEntry.index + ')">';
+      lostHtml += '<div class="lf-icon">' + lfIcon(lEntry.item.name) + '</div>';
+      lostHtml += '<div class="lf-info">';
+      lostHtml += '<span class="tag-lost">LOST</span>';
+      lostHtml += '<span class="item-name">' + lEntry.item.name + '</span>';
+      lostHtml += '<span class="item-loc">📍 ' + lEntry.item.location + '</span>';
+      lostHtml += '</div>';
+      lostHtml += '<button class="btn-delete-lf" onclick="event.stopPropagation();deleteLost(' + lEntry.index + ')">🗑</button>';
+      lostHtml += '</div>';
+    }
+    lostEl.innerHTML = lostHtml;
+  }
+
+  var foundEl = document.getElementById('lf-found-grid');
+  if (foundFiltered.length === 0) {
+    foundEl.innerHTML = '<p class="empty-msg">No found items match your filters.</p>';
+  } else {
+    var foundHtml = '';
+    for (var fi = 0; fi < foundFiltered.length; fi++) {
+      var fEntry = foundFiltered[fi];
+      foundHtml += '<div class="lf-card" onclick="openLFModal(\'found\',' + fEntry.index + ')">';
+      foundHtml += '<div class="lf-icon">' + lfIcon(fEntry.item.name) + '</div>';
+      foundHtml += '<div class="lf-info">';
+      foundHtml += '<span class="tag-found">FOUND</span>';
+      foundHtml += '<span class="item-name">' + fEntry.item.name + '</span>';
+      foundHtml += '<span class="item-loc">📍 ' + fEntry.item.location + '</span>';
+      foundHtml += '</div>';
+      foundHtml += '<button class="btn-delete-lf" onclick="event.stopPropagation();deleteFound(' + fEntry.index + ')">🗑</button>';
+      foundHtml += '</div>';
+    }
+    foundEl.innerHTML = foundHtml;
+  }
+}
+
+function openLFModal(type, index) {
+  var item;
+  if (type === 'lost') {
+    var lList = loadLostItems();
+    item = lList[index];
+  } else {
+    var fList = loadFoundItems();
+    item = fList[index];
+  }
+  if (!item) { return; }
+  var tagEl = document.getElementById('lf-modal-tag');
+  if (type === 'lost') {
+    tagEl.textContent = 'LOST';
+    tagEl.className = 'modal-tag tag-lost';
+  } else {
+    tagEl.textContent = 'FOUND';
+    tagEl.className = 'modal-tag tag-found';
+  }
+  document.getElementById('lf-modal-name').textContent = item.name;
+  document.getElementById('lf-modal-desc').textContent = item.desc || '—';
+  document.getElementById('lf-modal-cat').textContent = item.category;
+  document.getElementById('lf-modal-loc').textContent = item.location;
+  document.getElementById('lf-modal-time').textContent = item.time;
+  document.getElementById('lf-modal-contact').textContent = item.contact;
+  document.getElementById('lf-modal').classList.add('open');
+}
+
+function closeLFModal() { document.getElementById('lf-modal').classList.remove('open'); }
+document.getElementById('lf-modal').addEventListener('click', function(e) { if (e.target === this) { closeLFModal(); } });
+
+renderLFGrid();
+</script>
+</body>
+</html>
