@@ -1,0 +1,858 @@
+/* 1. CSS Variables (Design Tokens) */
+
+:root {
+  --gold: #ffc570;
+  --cream: #efd2b0;
+  --steel: #547792;
+  --navy: #1a3263;
+  --white: #fafaf8;
+  --dark: #0f1e38;
+  --card-bg: #ffffff;
+  --border: #e2ddd6;
+  --text: #1a2332;
+  --muted: #6b7a8d;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(26, 50, 99, 0.1);
+  --shadow-lg: 0 8px 40px rgba(26, 50, 99, 0.16);
+}
+
+/* 2. Reset & Base */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--white);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* 3. Typography */
+
+h1,
+h2,
+h3,
+h4,
+.logo-text {
+  font-family: "Poppins", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  border: none;
+  outline: none;
+}
+input,
+textarea,
+select {
+  font-family: "Poppins", sans-serif;
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Navbar
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 250, 248, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 68px;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.5px;
+}
+.logo-text span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 50px;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  color: var(--navy);
+  background: rgba(84, 119, 146, 0.08);
+}
+.nav-links a.active {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.nav-btn {
+  background: var(--navy);
+  color: #fff !important;
+  padding: 9px 22px !important;
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  transition:
+    background 0.2s,
+    transform 0.15s !important;
+}
+.nav-btn:hover {
+  background: var(--steel) !important;
+  transform: translateY(-1px);
+}
+
+.nav-user-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-username {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: rgba(255, 197, 112, 0.18);
+  padding: 7px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.nav-username:hover {
+  background: rgba(255, 197, 112, 0.32);
+}
+
+.nav-username .avatar {
+  width: 28px;
+  height: 28px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  min-width: 160px;
+  overflow: hidden;
+  z-index: 200;
+  animation: dropIn 0.18s ease;
+}
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-user-wrap:hover .nav-dropdown,
+.nav-dropdown:hover {
+  display: block;
+}
+
+.nav-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  background: none;
+  text-align: left;
+  transition: background 0.15s;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+}
+.nav-dropdown-item:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+.nav-dropdown-item.logout {
+  color: #e74c3c;
+}
+.nav-dropdown-item.logout:hover {
+  background: #fff5f5;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hamburger Menu (mobile)
+   -------------------------------------------------------------------------- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: all 0.3s;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   6. Upload Page Layout
+   -------------------------------------------------------------------------- */
+.upload-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f4ee 0%, #e8f0f7 100%);
+  padding: 60px 20px;
+}
+
+.upload-page-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Welcome Section
+   -------------------------------------------------------------------------- */
+.welcome-section {
+  background: var(--navy);
+  border-radius: 24px;
+  padding: 36px 40px;
+  color: #fff;
+}
+.welcome-section h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+.welcome-section p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 400;
+}
+.welcome-section .welcome-name {
+  color: var(--gold);
+}
+
+.my-listings-section {
+  background: #fff;
+  border-radius: 24px;
+  padding: 36px 40px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.my-listings-section h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+
+.my-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.my-product-card {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--white);
+  transition: box-shadow 0.2s;
+  position: relative;
+}
+.my-product-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.my-card-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.my-card-price {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--steel);
+  margin-bottom: 10px;
+}
+.my-card-status {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+.status-available {
+  background: #e6f9ef;
+  color: #27ae60;
+}
+.status-sold {
+  background: #fff0ef;
+  color: #e74c3c;
+}
+
+.my-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   9. My Card Action Buttons
+   -------------------------------------------------------------------------- */
+.btn-mark-sold {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(255, 197, 112, 0.2);
+  color: var(--navy);
+  border: 1.5px solid rgba(255, 197, 112, 0.5);
+  transition: all 0.2s;
+  font-family: "Poppins", sans-serif;
+}
+.btn-mark-sold:hover {
+  background: var(--gold);
+}
+
+.btn-mark-available {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e6f9ef;
+  color: #27ae60;
+  border: 1.5px solid #b8eacb;
+  transition: all 0.2s;
+  font-family: "Poppins", sans-serif;
+}
+.btn-mark-available:hover {
+  background: #27ae60;
+  color: #fff;
+}
+
+.btn-delete-my {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #fff0ef;
+  color: #e74c3c;
+  border: 1.5px solid #fdd;
+  transition: all 0.2s;
+  font-family: "Poppins", sans-serif;
+}
+.btn-delete-my:hover {
+  background: #fdd;
+}
+
+.upload-container {
+  background: #fff;
+  border-radius: 24px;
+  padding: 48px;
+  width: 100%;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+}
+
+.upload-header {
+  margin-bottom: 36px;
+}
+.upload-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.6px;
+  margin-bottom: 6px;
+}
+.upload-header p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--white);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--steel);
+  box-shadow: 0 0 0 3px rgba(84, 119, 146, 0.12);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.lost-found-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.radio-options {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.radio-option .form-input {
+  width: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+/* --------------------------------------------------------------------------
+   12. Image Upload Area & Preview
+   -------------------------------------------------------------------------- */
+.img-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background: var(--white);
+}
+.img-upload-area:hover {
+  border-color: var(--steel);
+  background: rgba(84, 119, 146, 0.04);
+}
+.img-upload-area input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.img-upload-area .upload-icon {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+.img-upload-area p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.img-upload-area strong {
+  color: var(--navy);
+}
+
+.img-preview {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: none;
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Submit Button
+   -------------------------------------------------------------------------- */
+.btn-submit-upload {
+  width: 100%;
+  padding: 15px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  margin-top: 8px;
+  box-shadow: 0 4px 20px rgba(26, 50, 99, 0.2);
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0.2px;
+}
+.btn-submit-upload:hover {
+  background: var(--steel);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(26, 50, 99, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   14. Empty State
+   -------------------------------------------------------------------------- */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--muted);
+}
+.empty-icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+}
+.empty-state h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.empty-state p {
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   15. Toast Notifications
+   -------------------------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--navy);
+  color: #fff;
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(26, 50, 99, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation:
+    slideIn 0.3s ease,
+    fadeOut 0.4s ease 2.6s forwards;
+  min-width: 240px;
+  max-width: 320px;
+}
+.toast.success {
+  background: #27ae60;
+}
+.toast.error {
+  background: #e74c3c;
+}
+.toast.warning {
+  background: #f39c12;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. Loading Screen
+   -------------------------------------------------------------------------- */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.4s;
+}
+.loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--border);
+  border-top-color: var(--navy);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.loading-text {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 60px 60px 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .logo-text {
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+.footer-brand p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 280px;
+}
+
+.footer h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.2s;
+}
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .footer {
+    padding: 48px 40px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: rgba(250, 250, 248, 0.97);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    z-index: 99;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links li {
+    width: 100%;
+  }
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+  }
+  .footer {
+    padding: 40px 24px 24px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .upload-container {
+    padding: 28px 20px;
+  }
+  .welcome-section,
+  .my-listings-section {
+    padding: 28px 22px;
+  }
+  .login-box {
+    padding: 36px 24px;
+  }
+}
+ /* Lost / Found type badges */
+      .lf-badge {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+        letter-spacing: 0.4px;
+        flex-shrink: 0;
+      }
+      .lf-badge-lost  { background: #fff0ef; color: #e74c3c; border: 1.5px solid #fdd; }
+      .lf-badge-found { background: #e6f9ef; color: #27ae60; border: 1.5px solid #b8eacb; }
+
+      /* Home-page preview cards for Lost & Found section (used in index.html) */
+      .lf-card {
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        background: var(--white);
+        transition: box-shadow 0.2s;
+        cursor: pointer;
+      }
+      .lf-card:hover { box-shadow: var(--shadow); }
+      .lf-card-img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+      .lf-card-img-placeholder {
+        width: 100%;
+        height: 140px;
+        border-radius: 10px;
+        background: #f0f4f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        margin-bottom: 12px;
+      }
+      .lf-card-name {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--navy);
+        margin-bottom: 4px;
+      }
+      .lf-card-meta {
+        font-size: 0.78rem;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 8px;
+      }
